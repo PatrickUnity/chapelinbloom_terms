@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  color: #253d3d;
+  background: #fffdf6;
+  font: 100%/1.75 system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #0b484b;
+  --line: #dbd9c5;
+  --serif: Georgia, "Times New Roman", "Songti SC", serif;
+}
+body { margin: 0; border-top: .3rem solid var(--ink); overflow-wrap: anywhere; }
+header, main { margin: auto; padding-inline: clamp(1.2rem, 5vw, 3rem); }
+header, nav, footer, .brand { display: flex; align-items: center; }
+header, footer { justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; }
+header { max-width: 60rem; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+.brand { font: bold 1.35rem/1.25 var(--serif); color: var(--ink); gap: .75rem; text-decoration: none; }
+svg { flex: none; }
+nav { gap: .5rem 1.5rem; flex-wrap: wrap; }
+nav, footer { font-size: .94rem; }
+a { color: #056061; text-decoration-thickness: 1px; text-underline-offset: .24em; }
+a:hover { color: #834817; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid #ad6815; outline-offset: 4px; }
+main { max-width: 43rem; padding-block: clamp(2rem, 6vw, 4rem); }
+h1, h2 { color: var(--ink); font-family: var(--serif); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.15rem, 6vw, 3.15rem); line-height: 1.16; }
+h1 span { font-size: .5em; color: #526967; display: inline-block; }
+h2 { margin-top: 2rem; font-size: 1.45rem; line-height: 1.35; }
+p { margin: .8rem 0 0; }
+.metadata { color: #536765; font-size: .94rem; }
+.metadata::after { content: ""; display: block; width: 3rem; margin-top: 1.75rem; border-bottom: 3px solid #be8539; }
+article:lang(zh-CN) { line-height: 1.95; }
+footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem,100%), 1fr)); gap: 1rem 3rem; }
+section h2 { margin-bottom: .7rem; }
+section a { display: block; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+section a::after { content: "→"; color: #90561d; float: right; }
+@media print {
+  :root { background: white; color: black; font-size: 11pt; }
+  body { border: 0; }
+  header, main { padding: 0; max-width: none; }
+  header, footer { display: none; }
+  h1, h2 { break-after: avoid; }
+}
